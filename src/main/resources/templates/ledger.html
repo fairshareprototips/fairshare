@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Ledger — FairShare</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<div class="page">
+    <header class="brand">
+        <a th:href="@{/dashboard(household=${household.id})}" class="back">←</a>
+        <span class="brand-name">Ledger</span>
+    </header>
+
+    <main class="container">
+        <h1 th:text="${household.name + ' — this month'}">Ledger</h1>
+
+        <ul class="ledger">
+            <li th:each="e : ${entries}" class="ledger-row" th:classappend="${e.type.name() == 'TIME' ? 'time' : 'money'}">
+                <div class="avatar" th:text="${#strings.substring(e.user.displayName,0,1)}">A</div>
+                <div class="meta">
+                    <strong th:text="${e.user.displayName}">Anna</strong>
+                    <span class="chip" th:text="${e.type}">MONEY</span>
+                    <span class="muted small">
+                        <span th:text="${e.entryDate}">2026-04-28</span>
+                        · <span th:text="${e.category != null ? e.category : ''}">…</span>
+                    </span>
+                </div>
+                <div class="amount" th:if="${e.type.name() == 'MONEY'}"
+                     th:text="${e.amountEur + ' EUR'}">30.45 EUR</div>
+                <div class="amount" th:if="${e.type.name() == 'TIME'}"
+                     th:text="${e.hours + ' h × ' + rate + ' = ' + (e.hours.multiply(rate)) + ' EUR'}">
+                    1.5 h × 8 = 12 EUR
+                </div>
+            </li>
+        </ul>
+
+        <p th:if="${#lists.isEmpty(entries)}" class="muted">No entries yet — add the first one from the dashboard.</p>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Balance — FairShare</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<div class="page">
+    <header class="brand">
+        <div class="logo">F</div>
+        <span class="brand-name">FairShare</span>
+        <span class="muted right" th:text="${household.name + ' • ' + #temporals.format(report.from(), 'MMMM yyyy')}">…</span>
+    </header>
+
+    <main class="container">
+        <p class="kicker">THIS MONTH</p>
+        <h1>Balance</h1>
+
+        <div th:if="${param.created}" class="notice">
+            Household created. Invite code: <strong th:text="${param.created[0]}">XXXXX</strong>
+        </div>
+
+        <section class="card balance-card">
+            <ul class="member-list">
+                <li th:each="m : ${report.members()}" class="member">
+                    <div class="avatar" th:text="${#strings.substring(m.user().getDisplayName(),0,1)}">A</div>
+                    <div class="who">
+                        <strong th:text="${m.user().getDisplayName()}">Anna</strong>
+                        <span class="muted">contributed <span th:text="${m.contributionEur()} + ' EUR'">0.00 EUR</span></span>
+                    </div>
+                    <div class="balance"
+                         th:classappend="${m.balanceEur().signum() > 0 ? 'plus' : (m.balanceEur().signum() < 0 ? 'minus' : '')}"
+                         th:text="${(m.balanceEur().signum() > 0 ? '+' : '') + m.balanceEur()}">
+                        +0.00
+                    </div>
+                </li>
+            </ul>
+            <p class="muted small">
+                Total tracked this month:
+                <strong th:text="${report.totalEur() + ' EUR'}">0 EUR</strong>
+                · fair share: <strong th:text="${report.fairShareEur() + ' EUR'}">0 EUR</strong>
+            </p>
+        </section>
+
+        <div class="actions-row">
+            <a th:href="@{/entry/money/new(household=${household.id})}" class="btn-primary">+ Add money</a>
+            <a th:href="@{/entry/time/new(household=${household.id})}" class="btn-secondary">+ Add time</a>
+            <a th:href="@{/entry/ledger(household=${household.id})}" class="btn-link">Open ledger →</a>
+        </div>
+
+        <section th:if="${not #lists.isEmpty(transfers)}" class="card settle-card">
+            <p class="kicker green">SETTLE-UP SUGGESTION</p>
+            <ul>
+                <li th:each="t : ${transfers}">
+                    <strong th:text="${t.from()}">Liene</strong>
+                    →
+                    <strong th:text="${t.to()}">Anna</strong>
+                    <span th:text="${t.amount() + ' EUR'}">11.00 EUR</span>
+                </li>
+            </ul>
+            <p class="muted small">Smallest set of transfers that closes the month.</p>
+        </section>
+
+        <p><a th:href="@{/logout}" onclick="document.getElementById('lo').submit();return false;">Sign out</a></p>
+        <form id="lo" method="post" th:action="@{/logout}" style="display:none"></form>
+    </main>
+</div>
+</body>
+</html>

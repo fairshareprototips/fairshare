@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Sign in — FairShare</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<div class="page">
+    <header class="brand">
+        <div class="logo">F</div>
+        <span class="brand-name">FairShare</span>
+    </header>
+
+    <main class="container">
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to continue tracking your share.</p>
+
+        <div th:if="${param.logout}" class="notice">You have been signed out.</div>
+        <div th:if="${param.error}" class="error">Wrong email or password.</div>
+
+        <form method="post" th:action="@{/login}" class="card">
+            <label>Email
+                <input type="email" name="username" required autofocus/>
+            </label>
+            <label>Password
+                <input type="password" name="password" required/>
+            </label>
+            <button type="submit" class="btn-primary">Sign in</button>
+        </form>
+
+        <p class="footnote">New here? <a th:href="@{/signup}">Create an account</a></p>
+    </main>
+</div>
+</body>
+</html>

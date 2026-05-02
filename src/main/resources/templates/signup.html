@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Create account — FairShare</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<div class="page">
+    <header class="brand">
+        <div class="logo">F</div>
+        <span class="brand-name">FairShare</span>
+    </header>
+
+    <main class="container">
+        <h1>Create account</h1>
+        <p class="muted">A nickname and an email are all we need.</p>
+
+        <div th:if="${error}" class="error" th:text="${error}">…</div>
+
+        <form method="post" th:action="@{/signup}" class="card">
+            <label>Display name
+                <input type="text" name="displayName" required autofocus/>
+            </label>
+            <label>Email
+                <input type="email" name="email" required/>
+            </label>
+            <label>Password (min. 8 characters)
+                <input type="password" name="password" minlength="8" required/>
+            </label>
+            <button type="submit" class="btn-primary">Create account</button>
+        </form>
+
+        <p class="footnote">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+    </main>
+</div>
+</body>
+</html>

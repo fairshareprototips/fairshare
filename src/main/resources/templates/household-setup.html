@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Get started — FairShare</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<div class="page">
+    <header class="brand">
+        <div class="logo">F</div>
+        <span class="brand-name">FairShare</span>
+    </header>
+
+    <main class="container">
+        <h1>Hi — let's set up your flat</h1>
+        <p class="muted">Choose one of the options below.</p>
+
+        <div th:if="${error}" class="error" th:text="${error}">…</div>
+
+        <section class="card highlight">
+            <h2>Create a new household</h2>
+            <p class="muted">You become the admin. The hourly rate defaults to 8 EUR/h
+                and you can change it later together.</p>
+            <form method="post" th:action="@{/setup/create}">
+                <label>Household name
+                    <input type="text" name="name" placeholder="Purvciems flat" required/>
+                </label>
+                <button type="submit" class="btn-primary">Create household</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Join an existing household</h2>
+            <p class="muted">Enter the 5-character invite code from a flatmate.</p>
+            <form method="post" th:action="@{/setup/join}">
+                <label>Invite code
+                    <input type="text" name="code" maxlength="5" minlength="5"
+                           pattern="[A-Z0-9]{5}" style="text-transform:uppercase;letter-spacing:6px;font-family:monospace;" required/>
+                </label>
+                <button type="submit" class="btn-secondary">Join</button>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>
