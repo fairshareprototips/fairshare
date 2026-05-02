@@ -10,7 +10,7 @@
     <header class="brand">
         <div class="logo">F</div>
         <span class="brand-name">FairShare</span>
-        <span class="muted right" th:text="${household.name + ' • ' + #temporals.format(report.from(), 'MMMM yyyy')}">…</span>
+        <span class="muted right" th:text="${household.name + ' • ' + monthLabel}">…</span>
     </header>
 
     <main class="container">
@@ -24,7 +24,7 @@
         <section class="card balance-card">
             <ul class="member-list">
                 <li th:each="m : ${report.members()}" class="member">
-                    <div class="avatar" th:text="${#strings.substring(m.user().getDisplayName(),0,1)}">A</div>
+                    <div class="avatar" th:text="${m.user().getDisplayName() != null and not #strings.isEmpty(m.user().getDisplayName()) ? #strings.substring(m.user().getDisplayName(),0,1) : '?'}">A</div>
                     <div class="who">
                         <strong th:text="${m.user().getDisplayName()}">Anna</strong>
                         <span class="muted">contributed <span th:text="${m.contributionEur()} + ' EUR'">0.00 EUR</span></span>
