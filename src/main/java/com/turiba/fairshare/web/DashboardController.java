@@ -16,7 +16,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.security.Principal;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 
 @Controller
 public class DashboardController {
@@ -52,11 +54,15 @@ public class DashboardController {
         var report = balanceService.compute(current, from, to);
         var transfers = settleUpService.propose(report.members());
 
+        // Pre-formatted month label (avoids depending on the Thymeleaf #temporals dialect).
+        String monthLabel = from.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH));
+
         model.addAttribute("me", me);
         model.addAttribute("memberships", memberships);
         model.addAttribute("household", current);
         model.addAttribute("report", report);
         model.addAttribute("transfers", transfers);
+        model.addAttribute("monthLabel", monthLabel);
         return "dashboard";
     }
 }
